@@ -720,6 +720,17 @@ details[open]>summary>.ic{color:var(--ink)}@media (hover:hover) and (pointer:fin
 .info.open .foot,.info:focus-within .foot{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 @media (hover:hover) and (pointer:fine){.info:hover .foot{opacity:1;visibility:visible;transform:none;transition-delay:0s}
   .ibtn:hover{background:var(--surface-2);color:var(--ink)} .corner .foot a:hover{color:var(--ink)}}
+
+/* landlord logo tile, left of the score; the score and its placement stack to its right */
+.card .hd .hsc.lgrow{align-items:center;gap:12px}
+.hsc .stk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.lg{flex:none;width:52px;height:52px;border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.lg-img{background:#f4f2ee}
+.lg-img img{width:44px;height:44px;object-fit:contain;display:block}
+.lg-ini{font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--ink);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--rule)}
+.lg-ini.b-bad{background:color-mix(in srgb,var(--sev-bad) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sev-bad) 35%,transparent)}
+.lg-ini.b-mid{background:color-mix(in srgb,var(--sev-mid) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sev-mid) 35%,transparent)}
+.lg-ini.b-good{background:color-mix(in srgb,var(--sev-good) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sev-good) 35%,transparent)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1962,6 +1973,17 @@ function showLA(code,keepView){
 
 const CATL={'responsive-repairs-activity':'Repairs & condition','managing-relations':'Complaint handling','asb-abuse-nuisance':'Anti-social behaviour','financial':'Rent, charges & money','moving-buying-selling-home':'Moving, buying, selling','estate-management':'Estate management','health-and-safety-inc-building-safety':'Health & building safety','information-and-data-management':'Information & data','occupancy-rights':'Occupancy rights','planned-works':'Planned works','enquiry-stage':'Enquiry stage','retired':'Other'};
 const OUTL={'severe-maladministration':'Severe maladministration','maladministration':'Maladministration','partial-maladministration':'Partial maladministration','reasonable-redress':'Reasonable redress','no-maladministration':'No maladministration'};
+
+// Landlord logo: the landlord's own site icon (site/logos/<code>.webp, sources in data/logos/SOURCES.csv).
+// Where there is none, or it fails to load, the tile shows the landlord's initials in its verdict colour.
+const INIT_SKIP=/^(the|of|and|for|in|on|at|upon|limited|ltd|plc|council|borough|metropolitan|district|city|county|london|royal|group|housing|homes|association|trust|society|community|communities|partnership|services|cic|&)$/i;
+function initialsOf(name){ const w=String(name).replace(/[().,']/g,' ').split(/\s+/).filter(Boolean);
+  const k=w.filter(x=>!INIT_SKIP.test(x)); const use=(k.length?k:w);
+  return (use.length>1?use[0][0]+use[1][0]:use[0][0]).toUpperCase(); }
+const iniTile=(name,band)=>`<span class="lg lg-ini b-${band||'none'}" aria-hidden="true">${esc(initialsOf(name))}</span>`;
+function logoTile(code,name,band){
+  return `<span class="lg lg-img" data-band="${band||'none'}"><img src="/logos/${encodeURIComponent(code)}.webp" alt="${esc(name)} logo" width="44" height="44" decoding="async" onerror="logoFail(this)"></span>`; }
+window.logoFail=img=>{ const t=img.parentNode; if(t) t.outerHTML=iniTile(img.alt.replace(/ logo$/,''),t.dataset.band); };
 function showLandlord(code,dot){
   const x=L[code]; if(!x)return;
   // opened from a list or a search rather than from the map: fly to the landlord's largest holding
@@ -2074,7 +2096,7 @@ function showLandlord(code,dot){
   const sc=posOf(x), scn=sc==null?null:Math.round(sc*100);
   open(esc(x.name),
     `${here}${isLA?'A council, landlord for its own homes':'Housing association'} · ${x.homes?fmtInt(x.homes)+' social-rent homes in England':x.size}${x.la_count>1?` across ${x.la_count} boroughs`:''}
-     <div class="hsc">${scn!=null?pill(scn+'/100',scoreBand(scn)):pill('Not ranked')}<small>${scn!=null?`Better than ${scn}% of landlords`:'Not enough of the four measures below are published to place this landlord'}</small></div>`,
+     <div class="hsc lgrow">${logoTile(code,x.name,scoreBand(scn))}<div class="stk">${scn!=null?pill(scn+'/100',scoreBand(scn)):pill('Not ranked')}<small>${scn!=null?`Better than ${scn}% of landlords`:'Not enough of the four measures below are published to place this landlord'}</small></div></div>`,
    `<div class="sec summary"><p>${summaryOf(x,bands,isLA)}</p></div>
     ${four}
     ${costSection(x,isLA,betterThan(DIST.non_emergency_repairs_on_time_pct,x.m.non_emergency_repairs_on_time_pct,true))}
@@ -2225,7 +2247,7 @@ document.addEventListener('keydown',e=>{
   b.addEventListener('click',e=>{ e.stopPropagation(); set(!box.classList.contains('open')); });
   document.addEventListener('pointerdown',e=>{ if(!box.contains(e.target)) set(false); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') set(false); }); })();
-document.getElementById('foot').innerHTML=`<span><span class="num">${dots.length.toLocaleString()}</span> landlord holdings in <span class="num">${Object.keys(LAS).length}</span> boroughs. Every figure comes from a published official source, named in the card. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. <a href="mailto:hello@housingrecords.org">Contact us</a></span>`;
+document.getElementById('foot').innerHTML=`<span><span class="num">${dots.length.toLocaleString()}</span> landlord holdings in <span class="num">${Object.keys(LAS).length}</span> boroughs. Every figure comes from a published official source, named in the card. Logos are each landlord's own website icon, shown only to identify it. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. <a href="mailto:hello@housingrecords.org">Contact us</a></span>`;
 addEventListener('resize',resize);
 showHome();                 // lays the home card out first, so the fit is to the space it leaves
 bootT0=performance.now();
