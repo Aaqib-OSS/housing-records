@@ -23,7 +23,7 @@ if (location.hostname === "housingrecords.org") {
 }
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Big+Shoulders+Display:wght@800&display=swap">
 <style>
 /* ============================================================================
    The Housing Records
@@ -55,7 +55,7 @@ if (location.hostname === "housingrecords.org") {
   --bg:#0f0f10; --bg-2:#141416;
   --surface:#17171a; --surface-2:#1e1e22;
   --rule:#2a2a2f; --rule-soft:#202024;
-  --ink:#eceae6; --ink-2:#a2a09b; --ink-3:#6d6c68;
+  --ink:#eceae6; --ink-2:#bdbbb6; --ink-3:#8e8c87;
 
   /* the map. Colour is how a landlord performs, shape is what kind it is:
      a circle for a housing association, a square for a council. Zoomed out a
@@ -92,7 +92,7 @@ body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;
 h1,h2,h3{margin:0;font-weight:600}
 p{margin:0}
 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:2px}
-a:hover{text-decoration-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){a:hover{text-decoration-color:var(--ink)}}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:#2f2f35;color:var(--ink)}
 :focus-visible{outline:1.5px solid var(--ink-2);outline-offset:2px;border-radius:var(--r-s)}
@@ -124,9 +124,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);box-shadow:var(--sh)}
 
 .brand{position:fixed;top:var(--s5);left:var(--s5);z-index:var(--z-chrome);width:min(46vw,376px);padding:var(--s5)}
-.brand h1{font-size:23px;line-height:1.15;letter-spacing:-.028em;font-weight:600}
+.brand h1{font-family:"Big Shoulders Display",Inter,system-ui,sans-serif;font-size:33px;line-height:1;letter-spacing:.01em;font-weight:800;text-transform:uppercase}
 .brand p{margin-top:var(--s2);font-size:12px;line-height:1.55;color:var(--ink-2)}
-.brand hr{border:0;border-top:1px solid var(--rule-soft);margin:var(--s5) 0 var(--s4)}
+.brand hr{border:0;border-top:1px solid var(--rule-soft);margin:var(--s5) calc(-1 * var(--s5)) var(--s4)}   /* runs edge to edge of the panel */
 
 .search{position:relative;margin-top:var(--s4)}
 .search input{width:100%;font:inherit;font-size:13px;padding:9px var(--s3);border:1px solid var(--rule);
@@ -279,14 +279,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes o-bop-br{from{--bop-br-thr:0.52}to{--bop-br-thr:1}}
 @media (prefers-reduced-motion:reduce){[data-beam="thr"][data-active],[data-beam="thr"][data-active]::after,[data-beam="thr"][data-active]::before,[data-beam="thr"] [data-beam-bloom]{animation:none!important;opacity:0}}
 
-.search input:hover{border-color:#34343a}
+@media (hover:hover) and (pointer:fine){.search input:hover{border-color:#34343a}}
 .search input:focus{outline:none;border-color:var(--ink-3)}
 .search ul{position:absolute;z-index:var(--z-pop);left:0;right:0;top:calc(100% + 6px);margin:0;padding:var(--s2);
   list-style:none;background:#161619;border:1px solid var(--rule);border-radius:var(--r);
   box-shadow:var(--sh);max-height:46vh;overflow:auto}
 .search li{padding:8px var(--s2);border-radius:var(--r-s);cursor:pointer;display:flex;flex-direction:column;gap:2px;
   font-size:12.5px;line-height:1.35;transition:background var(--t)}
-.search li:hover,.search li[aria-selected="true"]{background:var(--surface-2)}
+.search li[aria-selected="true"]{background:var(--surface-2)}@media (hover:hover) and (pointer:fine){.search li:hover{background:var(--surface-2)}}
 .search li small{color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:10.5px}
 
 /* legend */
@@ -313,7 +313,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .foot{margin:0;flex:1;min-width:0;display:grid;align-content:center;font-size:10.5px;line-height:1.55;color:var(--ink-3);
   background:rgba(15,15,16,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:var(--s2) var(--s3)}
 .src.withheld{color:var(--ink-2);border-left:2px solid var(--sev-poor);padding-left:10px;margin-bottom:var(--s5)}
-.foot a{color:var(--ink-3)} .foot a:hover{color:var(--ink-2)}
+.foot a{color:var(--ink-3)} @media (hover:hover) and (pointer:fine){.foot a:hover{color:var(--ink-2)}}
 
 /* zoom, alone bottom left */
 .corner{position:fixed;left:var(--s5);bottom:var(--s5);z-index:var(--z-chrome);display:flex;align-items:stretch;gap:var(--s4);
@@ -326,7 +326,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .zoom button{width:32px;height:32px;flex:1 0 32px;font-size:14px;line-height:1;color:var(--ink-2);
   transition:background var(--t),color var(--t)}
 .zoom button+button{border-top:1px solid var(--rule)}
-.zoom button:hover{background:var(--surface-2);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.zoom button:hover{background:var(--surface-2);color:var(--ink)}}
 .zoom button:active{background:var(--surface)}
 .zoom button.fit{font-size:10px;letter-spacing:.01em}
 
@@ -350,7 +350,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card .hd h2{font-size:20px;line-height:1.25;letter-spacing:-.024em;font-weight:600}
 .card .hd .sub{margin-top:var(--s2);font-size:12px;line-height:1.55;color:var(--ink-2)}
 .card .hd .hsc{margin-top:var(--s3);display:flex;align-items:center;gap:var(--s3)}
-.card .hd .hsc small{font-size:11px;line-height:1.45;color:var(--ink-3)}
+.card .hd .hsc small{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--rule);border-radius:4px;font-size:11px;line-height:1.45;color:var(--ink-2)}
 .card .hd .who{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink-3);
   margin-right:6px;vertical-align:1px}
 .card.k-la .hd .who{border-radius:2px}
@@ -370,11 +370,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.card .hd.swap,.card .bd.swap{animation:none}}
 .x{font-size:14px;color:var(--ink-3);line-height:1;padding:6px 7px;border-radius:50%;flex:none;
   transition:background var(--t),color var(--t)}
-.x:hover{color:var(--ink);background:var(--surface-2)}
+@media (hover:hover) and (pointer:fine){.x:hover{color:var(--ink);background:var(--surface-2)}}
 .hdb{display:flex;align-items:center;gap:2px;flex:none}
 .chev{display:none;align-items:center;justify-content:center;color:var(--ink-3);padding:6px;border-radius:50%;
   transition:transform var(--t),background var(--t),color var(--t)}
-.chev:hover{color:var(--ink);background:var(--surface-2)}
+@media (hover:hover) and (pointer:fine){.chev:hover{color:var(--ink);background:var(--surface-2)}}
 
 
 /* the answer, no box, no badge, just the sentence */
@@ -390,16 +390,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   text-align:center;white-space:nowrap;text-decoration:none;border-bottom:0;
   transition:background var(--t),border-color var(--t),color var(--t)}
 .acts a.pri{background:var(--surface-2);color:var(--ink);border:1px solid var(--rule)}
-.acts a.pri:hover{background:var(--surface);border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.acts a.pri:hover{background:var(--surface);border-color:var(--ink-3)}}
 .acts a.sec2{border:1px solid var(--rule-soft);color:var(--ink-2)}
-.acts a.sec2:hover{border-color:var(--rule);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.acts a.sec2:hover{border-color:var(--rule);color:var(--ink)}}
 .sec .acts{padding:0}
 .acts .ic{opacity:.65;flex:none}
 
 .search li.ask span{color:var(--ink-2)}
 /* example searches shown when the empty box is opened: small group headings that are not choices */
 .search li.grp{cursor:default;padding:6px var(--s2) 2px;color:var(--ink-3);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
-.search li.grp:hover{background:none}
+@media (hover:hover) and (pointer:fine){.search li.grp:hover{background:none}}
 /* the list eases in from just under the box; the examples follow it in, one after another */
 @keyframes suggIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes suggItem{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -411,7 +411,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card.k-q .hd h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--ink-2);margin-bottom:var(--s2);
   padding:3px 8px 3px 6px;border-radius:var(--r-s);border:1px solid var(--rule-soft);transition:color var(--t),border-color var(--t)}
-.back:hover{color:var(--ink);border-color:var(--rule)}
+@media (hover:hover) and (pointer:fine){.back:hover{color:var(--ink);border-color:var(--rule)}}
 /* an answer to a question: prose first, then the rows it was built from */
 .ans p{font-size:13.5px;line-height:1.65;color:var(--ink);margin:0 0 var(--s3)}
 .ans p:last-child{margin-bottom:0}
@@ -438,9 +438,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sec h3{font-size:13px;font-weight:700;letter-spacing:-.008em;margin-bottom:var(--s4);
   display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
 .sec h3 small{font-variant-numeric:tabular-nums;font-size:10px;color:var(--ink-3);font-weight:400;letter-spacing:0}
+/* small notes beside a heading get an outline so they read as a label, not stray text */
+.sec h3 small{display:inline-flex;align-items:center;flex:none;padding:2px 8px;border:1px solid var(--rule);border-radius:4px;
+  font-size:10.5px;color:var(--ink-2);line-height:1.4;white-space:nowrap}
 .src{font-size:10.5px;line-height:1.6;color:var(--ink-3);margin-top:var(--s3)}
 .src:first-child{margin-top:0}
-.src a{color:var(--ink-3)} .src a:hover{color:var(--ink-2)}
+.src a{color:var(--ink-3)} @media (hover:hover) and (pointer:fine){.src a:hover{color:var(--ink-2)}}
+/* Longer explanatory text sits in a quiet box a step lighter than the panel, so it reads as a note
+   rather than competing with the figures. */
+.src,.key .kg>.kt:first-child{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.055);
+  border-radius:var(--r);padding:10px 12px;color:var(--ink-2)}
+.src a{color:var(--ink-2)} @media (hover:hover) and (pointer:fine){.src a:hover{color:var(--ink)}}
+.key .kg>.kt:first-child{margin-bottom:10px}
+.src.withheld{border-left:2px solid var(--sev-poor)}
+.src::before{content:"Disclaimer: ";font-weight:600;color:var(--ink)}
 .nd{color:var(--ink-3);font-family:Inter,sans-serif;font-size:12px;letter-spacing:0}
 
 /* ---- the four headline measures ---- */
@@ -509,7 +520,7 @@ details{border-top:1px solid var(--rule-soft)}
 summary{list-style:none;cursor:pointer;padding:var(--s4) var(--s5);font-size:12.5px;font-weight:500;color:var(--ink-2);
   display:flex;align-items:center;gap:var(--s3);transition:color var(--t),background var(--t)}
 summary::-webkit-details-marker{display:none}
-summary:hover{color:var(--ink);background:rgba(255,255,255,.035)}
+@media (hover:hover) and (pointer:fine){summary:hover{color:var(--ink);background:rgba(255,255,255,.035)}}
 summary small{font-variant-numeric:tabular-nums;font-size:10px;color:var(--ink-3);font-weight:400;margin-left:auto}
 summary::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;
   transform:rotate(45deg) translate(-2px,-2px);flex:none;transition:transform var(--t)}
@@ -572,7 +583,7 @@ summary .pills{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-cont
   margin:0 calc(var(--s2) * -1);border-top:1px solid var(--rule-soft);border-radius:var(--r-s);cursor:pointer;
   transition:background var(--t)}
 .llist li:first-child{border-top:0}
-.llist li[data-l]:hover{background:var(--surface-2)}
+@media (hover:hover) and (pointer:fine){.llist li[data-l]:hover{background:var(--surface-2)}}
 .llist .nm{font-size:12.5px;font-weight:500;letter-spacing:-.004em}
 .llist .hm{font-variant-numeric:tabular-nums;font-size:10.5px;font-variant-numeric:tabular-nums;
   color:var(--ink-3);text-align:right;white-space:nowrap}
@@ -597,7 +608,7 @@ summary .pills{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-cont
 .cases .m{font-variant-numeric:tabular-nums;font-size:10px;color:var(--ink-3);white-space:nowrap}
 .cases .c{color:var(--ink-2);font-size:11.5px;line-height:1.45}
 .cases a{font-variant-numeric:tabular-nums;font-size:10px;white-space:nowrap;color:var(--ink-3);text-decoration:none}
-.cases a:hover{color:var(--ink);text-decoration:underline}
+@media (hover:hover) and (pointer:fine){.cases a:hover{color:var(--ink);text-decoration:underline}}
 .mix{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s4)}
 .mix>div{display:grid;grid-template-columns:128px 1fr auto;gap:var(--s3);align-items:center;font-size:11.5px;color:var(--ink-2)}
 .mix i{display:block;height:5px;border-radius:3px;background:var(--prp);opacity:.85;min-width:5px}
@@ -629,7 +640,7 @@ summary .pills{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-cont
 .ic-s{width:14px;height:14px;stroke-width:1.7}
 .sec h3 .ic,summary .ic{color:var(--ink-3)}
 summary>.ic{box-sizing:content-box;padding:7px;width:14px;height:14px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--ink-2);transition:color var(--t)}
-summary:hover>.ic,details[open]>summary>.ic{color:var(--ink)}
+details[open]>summary>.ic{color:var(--ink)}@media (hover:hover) and (pointer:fine){summary:hover>.ic{color:var(--ink)}}
 .hrow{display:flex;align-items:center;gap:var(--s2);min-width:0}
 .big .bl{align-items:flex-start}
 .big .bl .ic{margin-top:2px}
@@ -648,13 +659,13 @@ summary:hover>.ic,details[open]>summary>.ic{color:var(--ink)}
 .fail p{font-size:12px;line-height:1.6;color:var(--ink-2)}
 .fail button{margin-top:var(--s4);font-size:12px;padding:7px var(--s3);border:1px solid var(--rule);
   border-radius:var(--r);color:var(--ink);transition:background var(--t)}
-.fail button:hover{background:var(--surface-2)}
+@media (hover:hover) and (pointer:fine){.fail button:hover{background:var(--surface-2)}}
 .mono{background:var(--surface-2);border-radius:var(--r-s);padding:1px 5px;font-size:11.5px}
 
 @media (max-width:820px){
   .brand{top:var(--s3);left:var(--s3);right:var(--s3);width:auto;padding:var(--s4);z-index:calc(var(--z-card) + 1)}   /* search results sit over the sheet */
   .brand p{display:none}
-  .search input{font-size:16px}     /* under 16px iOS zooms the page in on focus */
+  .search input{font-size:16px;padding-top:13px;padding-bottom:13px}     /* under 16px iOS zooms the page in on focus; taller to tap */
   /* same gutter as the brand panel, and never taller than the room below it.
      The sheet collapses by sliding, not by resizing: animating its height would
      re-lay out every row inside it and force the backdrop blur to resample over a
@@ -673,35 +684,52 @@ summary:hover>.ic,details[open]>summary>.ic{color:var(--ink)}
   .card .hdb{gap:var(--s2)}
   .card .chev,.card .x{display:flex;align-items:center;justify-content:center;
     width:32px;height:32px;padding:0;background:var(--surface-2);color:var(--ink-2)}
-  .card .chev:hover,.card .x:hover{background:var(--surface-2);color:var(--ink-2)}
+  @media (hover:hover) and (pointer:fine){.card .chev:hover,.card .x:hover{background:var(--surface-2);color:var(--ink-2)}}
   .card .chev:active,.card .x:active{background:var(--rule);color:var(--ink)}
   .card.collapsed .chev{transform:rotate(180deg)}
   .hero{padding:0 var(--s4) var(--s4)}
   .sec,summary{padding-left:var(--s4);padding-right:var(--s4)}
   /* the zoom buttons stay put; the sheet slides over them */
   .corner{left:var(--s3);right:auto;bottom:calc(var(--peek,64px) + var(--s3) + var(--s3));transition:none}
-  .key,.foot,.brand hr{display:none}
+  .key,.brand hr{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+
+/* Pressed feedback: buttons dip slightly when pressed, so a tap or click feels physical. */
+.zoom button,.x,.back,.acts a,.fail button{transition-property:transform,background,border-color,color;transition-duration:150ms;transition-timing-function:cubic-bezier(.2,.6,.2,1)}
+.zoom button:active,.x:active,.back:active,.acts a:active,.fail button:active{transform:scale(.97)}
+.chev:active{transform:scale(.94)} .card.collapsed .chev:active{transform:rotate(180deg) scale(.94)}
+
+/* The data note sits behind an info button above the zoom controls: it opens on hover (mouse)
+   or on tap, and stays open while the pointer is over it so its links can be clicked. */
+.ctl{display:flex;flex-direction:column;gap:var(--s2)}
+.info{position:relative}
+.ibtn{width:34px;height:34px;display:grid;place-items:center;color:var(--ink-2);background:rgba(15,15,16,.62);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);box-shadow:var(--sh);
+  transition-property:transform,background,color;transition-duration:150ms;transition-timing-function:cubic-bezier(.2,.6,.2,1)}
+.ibtn:active{transform:scale(.97)}
+.info.open .ibtn{background:var(--surface-2);color:var(--ink)}
+.corner .foot{position:absolute;left:calc(100% + var(--s3));top:0;width:min(300px,calc(100vw - 80px));display:block;flex:none;
+  font-size:11.5px;line-height:1.55;color:var(--ink-2);padding:var(--s3) var(--s3);
+  opacity:0;visibility:hidden;transform:translateY(3px) scale(.98);transform-origin:left top;
+  transition:opacity 150ms cubic-bezier(.2,.6,.2,1),transform 150ms cubic-bezier(.2,.6,.2,1),visibility 0s linear 150ms}
+.corner .foot::before{content:"";position:absolute;right:100%;top:0;width:var(--s3);height:100%}   /* bridges the gap for the pointer */
+.corner .foot a{color:var(--ink-2)}
+.info.open .foot,.info:focus-within .foot{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+@media (hover:hover) and (pointer:fine){.info:hover .foot{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .ibtn:hover{background:var(--surface-2);color:var(--ink)} .corner .foot a:hover{color:var(--ink)}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6.2v5.1c0 4.3-2.9 7.4-7 8.9-4.1-1.5-7-4.6-7-8.9V6.2z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+<!-- Section icons: Phosphor Icons (regular), MIT licence, phosphoricons.com -->
+<symbol id="n-cost" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></symbol><symbol id="n-rent" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol><symbol id="n-built" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"/></symbol><symbol id="n-council" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></symbol><symbol id="n-reg" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></symbol><symbol id="n-who" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></symbol><symbol id="n-tenants" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M88,104a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,104Zm8,40h64a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16ZM232,56V184a16,16,0,0,1-16,16H155.57l-13.68,23.94a16,16,0,0,1-27.78,0L100.43,200H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V184h65.07a8,8,0,0,1,7,4l16,28,16-28a8,8,0,0,1,7-4H216Z"/></symbol><symbol id="n-omb" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M243.32,116.69l-16-16a16,16,0,0,0-20.84-1.53L156.84,49.52a16,16,0,0,0-1.52-20.84l-16-16a16,16,0,0,0-22.63,0l-64,64a16,16,0,0,0,0,22.63l16,16a16,16,0,0,0,20.83,1.52L96.69,124,31.31,189.38A25,25,0,0,0,66.63,224.7L132,159.32l7.17,7.16a16,16,0,0,0,1.52,20.84l16,16a16,16,0,0,0,22.63,0l64-64A16,16,0,0,0,243.32,116.69ZM80,104,64,88l64-64,16,16ZM55.32,213.38a9,9,0,0,1-12.69,0,9,9,0,0,1,0-12.68L108,135.32,120.69,148ZM101,105.66,145.66,61,195,110.34,150.35,155ZM168,192l-16-16,4-4h0l56-56h0l4-4,16,16Z"/></symbol><symbol id="n-files" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z"/></symbol><symbol id="n-measures" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></symbol><symbol id="n-orders" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></symbol><symbol id="n-sources" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z"/></symbol><symbol id="n-info" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></symbol><symbol id="n-report" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,218.76,50c-28,24.23-51.72,12.49-79.21-1.12C111.07,34.76,78.78,18.79,42.76,50ZM216,172.25c-26.79,21.16-49.87,9.74-76.45-3.41-25-12.35-52.81-26.13-83.55-8.4V59.79c26.79-21.16,49.87-9.75,76.45,3.4,25,12.35,52.82,26.13,83.55,8.4Z"/></symbol><symbol id="n-search" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="n-out" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></symbol><symbol id="n-map" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6.2v5.1c0 4.3-2.9 7.4-7 8.9-4.1-1.5-7-4.6-7-8.9V6.2z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.6V19h11V9.6"/><path d="M10.3 19v-4.3h3.4V19"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.4V12l3 1.8"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6.4 4.2v15.6"/><path d="M6.4 5.6h11.4l-2.4 3.8 2.4 3.8H6.4z"/></symbol>
 <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path d="m8.8 12.1 2.3 2.3 4.1-4.5"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12.4c0 3.6-3.6 6.5-8 6.5-1 0-2-.14-2.9-.4L4.6 20l1.1-3.1C4.6 15.7 4 14.1 4 12.4 4 8.8 7.6 5.9 12 5.9s8 2.9 8 6.5z"/></symbol>
-<symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 7.6A1.6 1.6 0 0 1 5.6 6h3.1l1.8 2h7.9A1.6 1.6 0 0 1 20 9.6v7.8a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 17.4z"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.6 7h.01M4.6 12h.01M4.6 17h.01"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11.2v4.6"/><path d="M12 8.3h.01"/></symbol>
-<symbol id="i-out" viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-7.4 7.4"/><path d="M17 14.4V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8.5A1.5 1.5 0 0 1 6 7h3.6"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.4 15.4 4.1 4.1"/></symbol>
-<symbol id="i-rent" viewBox="0 0 24 24"><path d="M4.5 9.5h15v9a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M4.5 9.5 12 4l7.5 5.5"/><path d="M9.5 20v-5h5v5"/></symbol>
-<symbol id="i-coins" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M13.9 9.1a2.1 2.1 0 0 0-3.9 1.1v5.4"/><path d="M8.6 12.6h4.1M8.6 15.6h6.6"/></symbol>
-<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 5 4 7v12l5-2 6 2 5-2V5l-5 2z"/><path d="M9 5v12M15 7v12"/></symbol>
 </defs></svg>
 
 <a class="skip" href="#q">Skip to search</a>
@@ -717,7 +745,7 @@ summary:hover>.ic,details[open]>summary>.ic{color:var(--ink)}
   <div class="search">
     <label class="sr" for="q">Search a landlord or borough</label>
     <div class="field" data-beam="thr" data-active>
-      <svg class="ic si" aria-hidden="true"><use href="#i-search"/></svg>
+      <svg class="ic si" aria-hidden="true"><use href="#n-search"/></svg>
       <input id="q" type="search" placeholder="Search or ask anything…" autocomplete="off" spellcheck="false">
       <span data-beam-bloom></span>
     </div>
@@ -731,7 +759,6 @@ summary:hover>.ic,details[open]>summary>.ic{color:var(--ink)}
       <span><i class="b-poor"></i>Between 10% and 50%</span>
       <span><i class="b-bad"></i>Over 50% of the homes here</span>
       <span><i class="b-none"></i>Nothing published for these landlords</span>
-      <p class="kt" style="margin-top:var(--s3)">Zoom in to split a borough into its landlords</p>
     </div></div>
     <div class="lod-ll"><div class="kg">
       <p class="kt">Colour shows how the landlord does on four categories: safety checks, home condition, repairs and complaints</p>
@@ -747,12 +774,17 @@ summary:hover>.ic,details[open]>summary>.ic{color:var(--ink)}
 </header>
 
 <aside class="corner">
+  <div class="ctl">
+  <div class="info" id="info">
+    <button id="zinfo" class="ibtn" title="About this data" aria-label="About this data" aria-expanded="false" aria-controls="foot"><svg class="ic ic-s" aria-hidden="true"><use href="#n-info"/></svg></button>
+    <p class="foot" id="foot" role="tooltip"></p>
+  </div>
   <nav class="zoom" aria-label="Map zoom">
     <button id="zin" title="Zoom in" aria-label="Zoom in">+</button>
     <button id="zout" title="Zoom out" aria-label="Zoom out">&#8722;</button>
     <button id="zres" class="fit" title="Fit England" aria-label="Fit England">fit</button>
   </nav>
-  <p class="foot" id="foot"></p>
+  </div>
 </aside>
 
 <div class="tip" id="tip" role="tooltip"></div>
@@ -941,7 +973,7 @@ for(const [laCode,la] of Object.entries(LAS)){
   la.landlords.forEach((h,j)=>{
     const t=(hash(h.code+laCode)+j*0.6180339887)%1;   // low-discrepancy spread inside the borough
     const p=Math.floor(t*n)*2;
-    dots.push({x:a[p],y:a[p+1],r:Math.max(1.05,Math.min(7,Math.sqrt(h.homes)/34)),code:h.code,la:laCode,homes:h.homes,name:h.name,
+    dots.push({x:a[p],y:a[p+1],r:Math.max(2.2,Math.min(9,Math.sqrt(h.homes)/20)),code:h.code,la:laCode,homes:h.homes,name:h.name,
       council:!!(h.council||(L[h.code]&&L[h.code].type==='LA')), band:standingOf(h.code)});
   });
 }
@@ -1013,19 +1045,34 @@ const BAND={
   bad :{c:'#ff4d4d', lift:'#ff8f8f'},
   none:{c:'rgba(122,120,115,.5)', lift:'#a3a19c'},
   area:{c:'#f5c451', lift:'#ffdb8a'}};
+// Country view: one dot per borough, sized by its social homes and coloured by its band. A thin
+// dark rim keeps neighbouring dots apart where boroughs crowd together (London, Manchester).
+const LA_RGB={good:'#3ecf8e',poor:'#ff9f2e',bad:'#ff4d4d',none:'#7a7873'};
+function drawBoroughDots(ctx,sizeK,px){
+  ctx.save(); ctx.strokeStyle='rgba(15,15,16,0.95)'; ctx.lineWidth=2.2*px;
+  for(const d of laDots){ const rev=REV?REV(d):1; if(rev<=0.001)continue;
+    ctx.beginPath(); ctx.arc(d.x,d.y,d.r*1.6*sizeK*px*rev,0,6.2832); ctx.stroke();
+    ctx.fillStyle=LA_RGB[d.band]||LA_RGB.none; ctx.fill(); }
+  ctx.restore();
+}
 function addDots(ctx,list,sizeK,px,band,alpha,council){
   ctx.globalAlpha=alpha; ctx.fillStyle=band.c; ctx.beginPath();
   for(const d of list){ const r=d.r*sizeK*px*(REV?REV(d):1); if(r<=0.001)continue; shape(ctx,d.x,d.y,r,council||d.council); }
+  // a thin dark rim, as on the borough dots, so neighbouring landlords stay separate
+  ctx.strokeStyle='rgba(15,15,16,0.95)'; ctx.lineWidth=1.6*px; ctx.lineJoin='round'; ctx.stroke();
   ctx.fill(); ctx.globalAlpha=1;
 }
+// Landlord dots: small just after the switch from boroughs (so dense cities do not merge into one
+// mass) and growing as you zoom further in, e.g. after clicking a borough.
+const llK=()=>Math.max(0.55,Math.min(3,0.75*Math.pow((view.s/fitS)/LOD,0.65)));
 const detailed=()=>view.s/fitS>=LOD;
 // individual dots start fading in at LOD0, so they must be clickable from LOD0, not from the
 // midpoint. Anything drawn on screen has to respond to a click.
 const dotsLive=()=>view.s/fitS>=LOD;
 function dotAt(x,y,tol){ if(!dotsLive())return null; let best=null,bd=1e9;
-  const cx=(x/CELL)|0, cy=(y/CELL)|0, span=Math.max(1,Math.ceil((7/view.s)/CELL));
+  const cx=(x/CELL)|0, cy=(y/CELL)|0, span=Math.max(1,Math.ceil((22/view.s)/CELL));
   for(let i=cx-span;i<=cx+span;i++)for(let j=cy-span;j<=cy+span;j++){ const g=grid.get(i+','+j); if(!g)continue;
-    for(const k of g){ const d=dots[k]; const dd=Math.hypot(d.x-x,d.y-y); if(dd<Math.max(d.r/view.s,tol)&&dd<bd){bd=dd;best=d;} } }
+    for(const k of g){ const d=dots[k]; const dd=Math.hypot(d.x-x,d.y-y); if(dd<Math.max(d.r*llK()/view.s,tol)&&dd<bd){bd=dd;best=d;} } }
   return best; }
 
 /* ================= view transform ================= */
@@ -1153,18 +1200,16 @@ function draw(){
   // outgoing layer at scale kOut, incoming at scale kIn. With no animation running kOut is
   // 0 and kIn is 1, so exactly one layer is drawn.
   const boroughK = countryK, landlordK = regionK;
-  if(boroughK>0.01)
-    for(const [b,set] of LA_GROUPS)                      // worst on top, never hidden
-      if(set.length) addDots(ctx,set,sizeK*boroughK,px,BAND[b],1,false);
+  if(boroughK>0.01) drawBoroughDots(ctx,sizeK*boroughK,px);
   if(landlordK>0.01){
     for(const band of ['none','good','poor','bad'])      // worst on top, never hidden
       for(const council of [false,true]){
         const set=dotsByGroup(band,council);
-        if(set.length) addDots(ctx,set,sizeK*landlordK,px,BAND[band],1,council);
+        if(set.length) addDots(ctx,set,llK()*landlordK,px,BAND[band],1,council);
       }
   }
   for(const [d,white] of [[hoverDot,false],[selDot,true]]){
-    if(!d)continue; const r=Math.max(2.8*px,d.r*sizeK*px);
+    if(!d)continue; const r=Math.max(2.8*px,d.r*llK()*px);
     const col=white?'#ffffff':(BAND[d.band]||BAND.none).lift;
     ctx.fillStyle=col; ctx.beginPath(); shape(ctx,d.x,d.y,r,d.council); ctx.fill();
     ctx.strokeStyle=col; ctx.globalAlpha=.5; ctx.lineWidth=1.3*px;
@@ -1342,7 +1387,7 @@ const MEAS={
 // Two rungs of the ladder, in the order the law requires you to use them: the landlord's own
 // complaints process starts the clock, and only once it is exhausted does the Ombudsman take it.
 const HO_COMPLAIN='https://www.housing-ombudsman.org.uk/residents/make-a-complaint/';
-const outIc='<svg class="ic ic-s" aria-hidden="true"><use href="#i-out"/></svg>';
+const outIc='<svg class="ic ic-s" aria-hidden="true"><use href="#n-out"/></svg>';
 const acts=x=>`<div class="acts">${x.cx?`<a class="pri" href="${esc(x.cx)}" target="_blank" rel="noopener">Make a complaint${outIc}</a>`:''}<a class="${x.cx?'sec2':'pri'}" href="${HO_COMPLAIN}" target="_blank" rel="noopener">Contact Ombudsman${outIc}</a></div>`;
 
 const ordinal=n=>{n=Math.round(n);const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
@@ -1492,7 +1537,7 @@ const srcVFM=()=>{ const m=D.vfm_meta; if(!m)return ''; const g=m.segments.GN;
 // landlord still needs to know what is counted, what is missing and what the figures cannot say.
 function methodSection(nLL,nPRP,nLA,homes,share,nLAs,holds){
   const M=D.vfm_meta, R=D.rent_meta, LM=D.lahs_meta;
-  return `<details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-info"/></svg>Where These Figures Come From</summary>
+  return `<details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-sources"/></svg>Where These Figures Come From</summary>
     <div class="sec">
       <h3>What Is On This Map</h3>
       <p class="src">Every social landlord in England that owns 1,000 homes or more and reports to the Regulator: ${nLL} of them, ${nPRP} housing associations and ${nLA} councils. Between them they hold ${fmtInt(homes)} homes — ${fmt(share)}% of England’s social homes — across ${nLAs} local authority districts and ${fmtInt(holds)} separate holdings.</p>
@@ -1578,7 +1623,7 @@ function councilCostSection(x,ic){
 // the Global Accounts, councils from their LAHS return. Counts are shown with their share of the homes
 // owned at year end, so 900 homes reads differently for a landlord with 90,000 than for one with 9,000.
 function homesSection(x,isLA){
-  const ic='<svg class="ic ic-s" aria-hidden="true"><use href="#i-home"/></svg>', T='Homes Built And Sold';
+  const ic='<svg class="ic ic-s" aria-hidden="true"><use href="#n-built"/></svg>', T='Homes Built And Sold';
   const F=x.vfm&&x.vfm.flow, C=x.lahs, S=x.stock;
   const none=(why,pillTxt)=>`<details><summary>${ic}${T}<span class="pills">${pill(pillTxt)}</span></summary><div class="sec"><p class="src">${why}</p></div></details>`;
   if(isLA&&!C) return none('This council did not report owned housing stock in the Local Authority Housing Statistics return.','Not In The Council Return');
@@ -1620,7 +1665,7 @@ function homesSection(x,isLA){
     <div class="sec"><dl class="pairs">${rows}</dl>${S?`<p class="src" style="margin-top:var(--s4)">Regulator of Social Housing, Statistical Data Return ${D.rent_meta?D.rent_meta.year:'2024/25'}: the low cost rental stock the landlord owns, all rent types together.</p>`:''}</div></details>`;
 }
 function rentSection(x,isLA,dot){
-  const ic='<svg class="ic ic-s" aria-hidden="true"><use href="#i-rent"/></svg>';
+  const ic='<svg class="ic ic-s" aria-hidden="true"><use href="#n-rent"/></svg>';
   const M=D.vfm_meta, F=x.vfm&&x.vfm.flow, R=x.rent;
   if(isLA) return councilRentSection(x,ic);
   if((!F||F.rent==null||!M)&&!R) return `<details><summary>${ic}Rent Management<span class="pills">${pill('Not In The 2025 Accounts')}</span></summary>
@@ -1667,7 +1712,7 @@ function rentSection(x,isLA,dot){
 }
 
 function costSection(x,isLA,repPct){
-  const ic='<svg class="ic ic-s" aria-hidden="true"><use href="#i-coins"/></svg>';
+  const ic='<svg class="ic ic-s" aria-hidden="true"><use href="#n-cost"/></svg>';
   const M=D.vfm_meta;
   if(isLA) return councilCostSection(x,ic);
   const v=x.vfm;
@@ -1873,9 +1918,9 @@ function renderAnswer(question,body,err){
             :(body.calls||[]).map(c=>c.tool.replace(/_/g,' ')).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
   open(esc(question),'Answered from the published record',
     `<div class="sec ans">${paras(body.answer)}</div>
-     ${lrows?`<div class="sec"><h3><span><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Landlords This Answer Draws On</span></h3><ul class="llist">${lrows}</ul></div>`:''}
-     ${brows?`<div class="sec"><h3><span><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Places This Answer Draws On</span></h3><ul class="llist">${brows}</ul></div>`:''}
-     <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-info"/></svg>How This Answer Was Made</summary>
+     ${lrows?`<div class="sec"><h3><span>Landlords This Answer Draws On</span></h3><ul class="llist">${lrows}</ul></div>`:''}
+     ${brows?`<div class="sec"><h3><span>Places This Answer Draws On</span></h3><ul class="llist">${brows}</ul></div>`:''}
+     <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-info"/></svg>How This Answer Was Made</summary>
       <div class="sec"><p class="src">A language model read your question and ran lookups on the record${used?': '+esc(used):''}. It is only allowed to state figures those lookups returned, and every landlord or place it mentions is listed above so you can open its card and check. The record shows what is happening, not why: it holds no information on funding, stock or management.</p>
       <p class="src">${srcTSM()}</p><p class="src">${srcRSH()}</p><p class="src">${srcHO()}</p><p class="src">${srcVFM()}</p></div></details>`,
     false,['q','Question']);
@@ -1896,8 +1941,8 @@ function showLA(code,keepView){
   if(!keepView){ const c=centroidOf(code); if(c)flyTo(c[0],c[1],zoomForBBox(code)); } else draw();
   const row=h=>{ const x=L[h.code];
     if(!x)return `<li><span class="nm" style="color:var(--ink-3)"><i class="who w-${standingOf(h.code)}${h.council?' la':''}"></i>${esc(h.name||h.code)}</span><span class="hm">${pill('Not ranked')}</span>
-      <span class="vd"><span class="strip"><i class="m-none"></i><i class="m-none"></i><i class="m-none"></i><i class="m-none"></i></span>${fmtInt(h.homes)} here · under 1,000 homes nationally, so not required to report</span></li>`;
-    return llRow(x,h.code,fmtInt(h.homes)+' here',code); };
+      <span class="vd"><span class="strip"><i class="m-none"></i><i class="m-none"></i><i class="m-none"></i><i class="m-none"></i></span>${fmtInt(h.homes)} homes · under 1,000 homes</span></li>`;
+    return llRow(x,h.code,fmtInt(h.homes)+(h.homes===1?' home':' homes'),code); };
   const all=la.landlords;
   open('Borough: '+esc(la.name), `${esc(la.region)} · ${fmtInt(la.total)} social homes here. ${fmtInt(la.council_homes)} owned by the council, ${fmtInt(la.prp_homes)} by housing associations`,
    `<div class="sec"><h3><span>Across Every Landlord Here</span> <small>Weighted by homes</small></h3>
@@ -2008,7 +2053,7 @@ function showLandlord(code,dot){
         ${x.la_count?`<dt>Boroughs with homes</dt><dd class="sev-none">${fmtInt(x.la_count)}</dd>`:''}
       </dl>
       <p class="src">From the Regulator's register of providers. A registration date is the date that registered body was entered on the register, which for a landlord formed by a merger is later than the history of the organisations inside it.</p></div>`;
-  const complaints=`<div class="sec"><h3><span><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>Ombudsman Record</span> <small>Since Dec 2020</small></h3>
+  const complaints=`<div class="sec"><h3><span>Ombudsman Record</span> <small>Since Dec 2020</small></h3>
       <dl class="pairs">
         <dt>Decisions published</dt><dd class="sev-none">${fmtInt(ho.ho_cases_all)}</dd>
         <dt>Went against the landlord <span class="nd">(sector 73%)</span></dt><dd class="sev-${ho.ho_maladministration_rate_all==null?'none':ho.ho_maladministration_rate_all>=80?'poor':ho.ho_maladministration_rate_all>=73?'mid':'good'}">${ho.ho_maladministration_rate_all!=null?fmt(ho.ho_maladministration_rate_all)+'%':'n/a'}</dd>
@@ -2019,7 +2064,7 @@ function showLandlord(code,dot){
       ${Object.keys(mix).length?`<div class="mix" style="margin-top:14px">${Object.entries(mix).slice(0,6).map(([k,v])=>`<div><span>${esc(catL[k]||k)}</span><i style="width:${(v/mixMax*100).toFixed(0)}%"></i><span>${v}</span></div>`).join('')}</div>`:''}
     </div>
     ${ordered}
-    ${rec.length?`<div class="sec"><h3><span><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Recent Decisions</span></h3><ul class="cases">${rec.slice(0,6).map(c=>`<li><span class="m">${monthName(c[1])}</span><span class="c">${esc(c[2]?outL[c[2]]||c[2]:'Outcome not tagged')}${c[3]?' · '+esc(c[3].split('|').map(t=>catL[t]||t).join(', ')):''}</span><a href="https://www.housing-ombudsman.org.uk/decisions/${esc(c[4])}/" target="_blank" rel="noopener">read<svg class="ic ic-s" aria-hidden="true"><use href="#i-out"/></svg></a></li>`).join('')}</ul></div>`:''}`;
+    ${rec.length?`<div class="sec"><h3><span>Recent Decisions</span></h3><ul class="cases">${rec.slice(0,6).map(c=>`<li><span class="m">${monthName(c[1])}</span><span class="c">${esc(c[2]?outL[c[2]]||c[2]:'Outcome not tagged')}${c[3]?' · '+esc(c[3].split('|').map(t=>catL[t]||t).join(', ')):''}</span><a href="https://www.housing-ombudsman.org.uk/decisions/${esc(c[4])}/" target="_blank" rel="noopener">read<svg class="ic ic-s" aria-hidden="true"><use href="#n-out"/></svg></a></li>`).join('')}</ul></div>`:''}`;
 
   const allMeasures=`${WH.mi?`<div class="sec">${whNote(WH.mi)}</div>`:''}<div class="sec"><h3>Safety Checks <small>Share of homes in date</small></h3>${safeKeys.map(k=>statRow(k,x)).join('')}</div>
     <div class="sec"><h3>Condition And Repairs</h3>${['non_decent_pct','non_emergency_repairs_on_time_pct','emergency_repairs_on_time_pct','sat_repairs','sat_repair_time','sat_well_maintained','sat_safe'].map(k=>statRow(k,x)).join('')}</div>
@@ -2035,19 +2080,19 @@ function showLandlord(code,dot){
     ${costSection(x,isLA,betterThan(DIST.non_emergency_repairs_on_time_pct,x.m.non_emergency_repairs_on_time_pct,true))}
     ${rentSection(x,isLA,dot)}
     ${homesSection(x,isLA)}
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-badge"/></svg>The Regulator's Judgement<span class="pills">${(x.grades.C||x.grades.G||x.grades.V)?[x.grades.C,x.grades.G,x.grades.V].filter(Boolean).map(g=>pill(g,GRADE_LV[g])).join(''):pill('Not Yet Inspected')}${GR.under_review?pill('Under Review','poor'):''}${GR.enforcement?pill('Enforcement Notice','bad'):''}</span></summary>${grades}</details>
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-chat"/></svg>What Tenants Say<span class="pills">${x.m.sat_overall!=null?pill(fmt(x.m.sat_overall)+'% Satisfied',bandOfPct(betterThan(DIST.sat_overall,x.m.sat_overall,true))):(WH.tp?pill('Withheld By The Regulator','poor'):pill('Not Reported'))}</span></summary>${tenants}</details>
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-folder"/></svg>Ombudsman Record<span class="pills">${pill(fmtInt(ho.ho_cases_all)+' Cases',hoLv)}${ho.ho_severe_all?pill(ho.ho_severe_all+' Severe','bad'):''}</span></summary>${complaints}</details>
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-list"/></svg>All 22 Published Measures<span class="pills">${pill(D.meta.tsm_year)}</span></summary>${allMeasures}</details>
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-badge"/></svg>Who This Landlord Is<span class="pills">${x.profit==='Profit'?pill('For Profit','poor'):''}${x.since?pill('Since '+x.since):''}</span></summary>${whois}</details>
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-info"/></svg>Where These Figures Come From</summary>
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-reg"/></svg>The Regulator's Judgement<span class="pills">${(x.grades.C||x.grades.G||x.grades.V)?[x.grades.C,x.grades.G,x.grades.V].filter(Boolean).map(g=>pill(g,GRADE_LV[g])).join(''):pill('Not Yet Inspected')}${GR.under_review?pill('Under Review','poor'):''}${GR.enforcement?pill('Enforcement Notice','bad'):''}</span></summary>${grades}</details>
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-tenants"/></svg>What Tenants Say<span class="pills">${x.m.sat_overall!=null?pill(fmt(x.m.sat_overall)+'% Satisfied',bandOfPct(betterThan(DIST.sat_overall,x.m.sat_overall,true))):(WH.tp?pill('Withheld By The Regulator','poor'):pill('Not Reported'))}</span></summary>${tenants}</details>
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-omb"/></svg>Ombudsman Record<span class="pills">${pill(fmtInt(ho.ho_cases_all)+' Cases',hoLv)}${ho.ho_severe_all?pill(ho.ho_severe_all+' Severe','bad'):''}</span></summary>${complaints}</details>
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-measures"/></svg>All 22 Published Measures<span class="pills">${pill(D.meta.tsm_year)}</span></summary>${allMeasures}</details>
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-who"/></svg>Who This Landlord Is<span class="pills">${x.profit==='Profit'?pill('For Profit','poor'):''}${x.since?pill('Since '+x.since):''}</span></summary>${whois}</details>
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-sources"/></svg>Where These Figures Come From</summary>
       <div class="sec"><p class="src">The summary at the top of this card is composed from the figures beneath it by fixed rules, not written by a language model; every clause in it can be checked against a number on the card.</p>
       ${x.homes_grp?`<p class="src">This landlord’s own stock return records only the homes the parent holds directly — far fewer than the group it covers — so the homes figure used here, and in every rate on this page, is the same field summed across the group. Both are from the Regulator’s Statistical Data Return.</p>`:''}
       <p class="src">Every landlord is compared with all ${N} English landlords of 1,000 homes or more. Green means better than most landlords, orange the worst 25%, red the worst 10%. The bar under each figure shows the same thing by position: the track runs from the 10th to the 90th percentile, the darker band is the middle half, and the tick is the median.</p>
       <p class="src">${srcTSM()}</p><p class="src">${srcRSH()}</p><p class="src">${srcHO()}</p>${isLA?`<p class="src">${srcLAHS()}</p>`:`<p class="src">${srcVFM()}</p><p class="src">${srcRent()}</p>`}
       ${dot?'<p class="src">Dots mark where a landlord holds homes in a borough. They are spread inside it, not placed at real addresses. No public dataset maps social homes to buildings yet.</p>':''}
       ${x.tsm_url?`<p class="src"><a href="${esc(x.tsm_url)}" target="_blank" rel="noopener">The landlord's own published page</a></p>`:''}</div></details>
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-flag"/></svg>Report</summary><div class="sec">${acts(x)}</div></details>`,
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-report"/></svg>Report</summary><div class="sec">${acts(x)}</div></details>`,
    false,isLA?['la','Council landlord',standingOf(code)]:['ll','Housing association',standingOf(code)]);
 }
 
@@ -2080,10 +2125,10 @@ function showSmall(code){
         ${C?'':n<10?'With so few decisions, treat the count below as a description of those cases and nothing more: it is not a measure of the service.':''}</p>
       ${onMap?'':`<p class="src">It has no dot on the map because the stock-by-borough return that places the dots is filed by landlords in the Regulator's current returns only.</p>`}
     </div>
-    ${g?`<details open><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-badge"/></svg>The Regulator's Judgement<span class="pills">${[g.C,g.G,g.V].filter(Boolean).map(v=>pill(v,GRADE_LV[v.replace('*','')])).join('')}</span></summary><div class="sec">
+    ${g?`<details open><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-reg"/></svg>The Regulator's Judgement<span class="pills">${[g.C,g.G,g.V].filter(Boolean).map(v=>pill(v,GRADE_LV[v.replace('*','')])).join('')}</span></summary><div class="sec">
       ${g.C?gradeRow(g.C,'C',g.C_date,isLA,null,true,false):''}${g.G?gradeRow(g.G,'G',g.G_date,isLA,null,true,true):''}${g.V?gradeRow(g.V,'V',g.V_date,isLA,null,true,true):''}
       <p class="src" style="margin-top:var(--s4)">A landlord this size is normally only graded after something prompts a judgement, so a grade here means the Regulator looked.</p></div></details>`:''}
-    <details open><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-folder"/></svg>Ombudsman Record<span class="pills">${pill(fmtInt(n)+' Decision'+(n===1?'':'s'))}${ho.ho_severe_all?pill(ho.ho_severe_all+' Severe','bad'):''}</span></summary><div class="sec">
+    <details open><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-omb"/></svg>Ombudsman Record<span class="pills">${pill(fmtInt(n)+' Decision'+(n===1?'':'s'))}${ho.ho_severe_all?pill(ho.ho_severe_all+' Severe','bad'):''}</span></summary><div class="sec">
       <dl class="pairs">
         <dt>Decisions published</dt><dd class="sev-none">${fmtInt(n)}</dd>
         <dt>Went against the landlord</dt><dd class="sev-none">${ho.ho_maladministration_all||0}${rate!=null&&n>=10?` <span class="nd">(${fmt(rate)}%)</span>`:''}</dd>
@@ -2093,10 +2138,10 @@ function showSmall(code){
       ${ho.ho_compensation_sum_all>0?`<p class="src">Amounts are read from the text of each decision, the only place they are published. Only the order itself is read. Where it names no fixed amount, the award is a weekly sum, or its parts do not reconcile, no figure is taken — so this is a floor, not a total.</p>`:''}
       ${Object.keys(mix).length?`<div class="mix" style="margin-top:14px">${Object.entries(mix).slice(0,6).map(([k,v])=>`<div><span>${esc(CATL[k]||k)}</span><i style="width:${(v/mixMax*100).toFixed(0)}%"></i><span>${v}</span></div>`).join('')}</div>`:''}
     </div></details>
-    ${x.orders?`<details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-list"/></svg>What The Ombudsman Ordered<span class="pills">${x.orders.compensation?pill(x.orders.compensation+' Compensation'):''}</span></summary><div class="sec">
+    ${x.orders?`<details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-orders"/></svg>What The Ombudsman Ordered<span class="pills">${x.orders.compensation?pill(x.orders.compensation+' Compensation'):''}</span></summary><div class="sec">
       <dl class="pairs">${Object.entries(x.orders).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<dt>${esc(ORD[k]||k)}</dt><dd class="sev-none">${v}</dd>`).join('')}</dl>
       <p class="src">One decision can carry several orders, so these add up to more than the number of decisions. This is what the landlord was told to put right — at this number of cases it says more than a percentage can.</p></div></details>`:''}
-    ${C?`<details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-home"/></svg>The Council's Own Return<span class="pills">${pill(fmtInt(C.homes)+' Homes')}</span></summary><div class="sec">
+    ${C?`<details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-council"/></svg>The Council's Own Return<span class="pills">${pill(fmtInt(C.homes)+' Homes')}</span></summary><div class="sec">
       <dl class="pairs">
         <dt>Homes owned</dt><dd class="sev-none">${fmtInt(C.homes)}</dd>
         ${C.nondecent_pct!=null?`<dt>Homes not meeting the Decent Homes Standard${C.dhs_inspected_pct!=null?` <span class="nd">(${fmt(C.dhs_inspected_pct,0)}% inspected)</span>`:''}</dt><dd class="sev-none">${fmt(C.nondecent_pct,1)}%</dd>`:''}
@@ -2109,15 +2154,15 @@ function showSmall(code){
         ${(C.built!=null||C.demolished!=null)?`<dt>Homes built and demolished in the year</dt><dd class="sev-none">${fmtInt(C.built||0)} · ${fmtInt(C.demolished||0)}</dd>`:''}
       </dl>
       <p class="src">${srcLAHS?srcLAHS():''}</p></div></details>`:''}
-    ${rec.length?`<details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-folder"/></svg>Every Decision<span class="pills">${pill(rec.length+' Since Dec 2020')}</span></summary><div class="sec"><ul class="cases">${rec.slice(0,20).map(c=>`<li><span class="m">${monthName(c[1])}</span><span class="c">${esc(c[2]?OUTL[c[2]]||c[2]:'Outcome not tagged')}${c[3]?' · '+esc(c[3].split('|').map(t=>CATL[t]||t).join(', ')):''}</span><a href="https://www.housing-ombudsman.org.uk/decisions/${esc(c[4])}/" target="_blank" rel="noopener">read<svg class="ic ic-s" aria-hidden="true"><use href="#i-out"/></svg></a></li>`).join('')}</ul></div></details>`:''}
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-badge"/></svg>Who This Landlord Is<span class="pills">${x.profit==='Profit'?pill('For Profit','poor'):''}${x.since?pill('Since '+x.since):''}</span></summary><div class="sec">
+    ${rec.length?`<details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-files"/></svg>Every Decision<span class="pills">${pill(rec.length+' Since Dec 2020')}</span></summary><div class="sec"><ul class="cases">${rec.slice(0,20).map(c=>`<li><span class="m">${monthName(c[1])}</span><span class="c">${esc(c[2]?OUTL[c[2]]||c[2]:'Outcome not tagged')}${c[3]?' · '+esc(c[3].split('|').map(t=>CATL[t]||t).join(', ')):''}</span><a href="https://www.housing-ombudsman.org.uk/decisions/${esc(c[4])}/" target="_blank" rel="noopener">read<svg class="ic ic-s" aria-hidden="true"><use href="#n-out"/></svg></a></li>`).join('')}</ul></div></details>`:''}
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-who"/></svg>Who This Landlord Is<span class="pills">${x.profit==='Profit'?pill('For Profit','poor'):''}${x.since?pill('Since '+x.since):''}</span></summary><div class="sec">
       <dl class="pairs">
         <dt>Registered with the Regulator since</dt><dd class="sev-none">${x.since||'—'}</dd>
         ${x.profit?`<dt>Status</dt><dd class="sev-none">${x.profit==='Profit'?'For profit':esc(x.profit)}</dd>`:''}
         ${x.form?`<dt>Legal form</dt><dd class="sev-none">${esc(x.form)}</dd>`:''}
       </dl></div></details>
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-info"/></svg>Where These Figures Come From</summary><div class="sec"><p class="src">${srcHO()}</p><p class="src">Name, registration date and status from the Regulator's register of providers. This landlord is registered but files none of the Regulator's performance returns.</p></div></details>
-    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-flag"/></svg>Report</summary><div class="sec">${acts({})}</div></details>`,
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-sources"/></svg>Where These Figures Come From</summary><div class="sec"><p class="src">${srcHO()}</p><p class="src">Name, registration date and status from the Regulator's register of providers. This landlord is registered but files none of the Regulator's performance returns.</p></div></details>
+    <details><summary><svg class="ic ic-s" aria-hidden="true"><use href="#n-report"/></svg>Report</summary><div class="sec">${acts({})}</div></details>`,
    false,isLA?['la','Council landlord','none']:['ll','Housing association','none']);
 }
 
@@ -2173,6 +2218,13 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='0'){ e.preventDefault(); view.user=0; resize(); } });
 
 /* ================= boot ================= */
+
+// info button: tap or click toggles the data note; a tap elsewhere or Escape closes it
+(()=>{ const box=document.getElementById('info'), b=document.getElementById('zinfo');
+  const set=o=>{ box.classList.toggle('open',o); b.setAttribute('aria-expanded',o?'true':'false'); };
+  b.addEventListener('click',e=>{ e.stopPropagation(); set(!box.classList.contains('open')); });
+  document.addEventListener('pointerdown',e=>{ if(!box.contains(e.target)) set(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') set(false); }); })();
 document.getElementById('foot').innerHTML=`<span><span class="num">${dots.length.toLocaleString()}</span> landlord holdings in <span class="num">${Object.keys(LAS).length}</span> boroughs. Every figure comes from a published official source, named in the card. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. <a href="mailto:hello@housingrecords.org">Contact us</a></span>`;
 addEventListener('resize',resize);
 showHome();                 // lays the home card out first, so the fit is to the space it leaves
