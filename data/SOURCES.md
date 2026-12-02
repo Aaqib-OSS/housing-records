@@ -73,6 +73,17 @@ Barnsley and Sheffield, while the boundaries and the housing-association returns
 local authority has a boundary, so a future code change fails loudly instead of silently emptying a
 borough.
 
+## Landlord logos
+
+`site/logos/<code>.webp` is each landlord's own website icon (the square icon a browser shows for the site),
+collected on 1 December 2026 through Google's public favicon service from the website the landlord gave the
+Regulator in its Tenant Satisfaction Measures return (for 17 large landlords with no link there, their main
+website). Every icon was checked by eye. 282 are used; 70 are not, because the site has no icon, the icon is
+too small to show clearly, or the link pointed to a document host rather than the landlord. Each one, and why
+it was or was not used, is listed in [`logos/SOURCES.csv`](logos/SOURCES.csv). Landlords without a logo show
+a building icon instead. The website link on each card uses the same domain; where that link was a document host it was
+corrected by hand, and where the website did not load the card links to a Companies House search instead. Logos are shown only to identify the landlord and remain its own trade marks.
+
 ## Identified but not yet used
 
 | Source | Why it matters | What it needs |
